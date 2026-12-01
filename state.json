@@ -1,11 +1,11 @@
 {
  "switched": false,
  "switched_on": null,
- "last_check": "2026-11-30 18:45",
- "last_mmtw": 42.66,
- "last_mmtw_day": "2026-11-27",
- "last_dd": -14.31,
- "last_qqq_day": "2026-11-27",
+ "last_check": "2026-12-02 02:17",
+ "last_mmtw": 42.87,
+ "last_mmtw_day": "2026-11-30",
+ "last_dd": -12.26,
+ "last_qqq_day": "2026-12-01",
  "hold": true,
  "hold_since": "2026-11-21 15:36",
  "hold_fired_on": "2026-11-20"
