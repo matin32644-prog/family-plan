@@ -26,7 +26,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: install
-        run: pip install -q requests pandas holidays "git+https://github.com/rongardF/tvdatafeed.git"
+        # tvDatafeed는 저장소 안 사본(tvDatafeed/)을 쓴다. 원본 깃허브 저장소가 2026-12-05 404로 사라짐
+        run: pip install -q requests pandas holidays websocket-client
       - name: run
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
@@ -54,4 +55,5 @@ jobs:
           TG_CHAT: ${{ secrets.TG_CHAT }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          python -c "import os,requests; requests.post('https://api.telegram.org/bot%s/sendMessage' % os.environ['TG_TOKEN'], json={'chat_id': os.environ['TG_CHAT'], 'text': '⚠️ 가족 감시(깃허브 액션) 실패: ' + os.environ['RUN_URL']}, timeout=20)"
+          # 표준 라이브러리만: 설치 단계가 죽어도 알림은 나가야 한다(12/5 requests 없어서 알림도 죽음)
+          python -c "import os,json,urllib.request as u; u.urlopen(u.Request('https://api.telegram.org/bot%s/sendMessage' % os.environ['TG_TOKEN'], data=json.dumps({'chat_id': os.environ['TG_CHAT'], 'text': '⚠️ 가족 감시(깃허브 액션) 실패: ' + os.environ['RUN_URL']}).encode(), headers={'Content-Type': 'application/json'}), timeout=20)"
